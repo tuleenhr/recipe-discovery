@@ -1,0 +1,51 @@
+{% extends "base_content.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="mb-4">Moderation – Reports</h1>
+
+    {% if reports %}
+        <table class="table table-bordered table-hover">
+            <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>Recipe</th>
+                    <th>Reporter</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th>Submitted</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for report in reports %}
+                    <tr>
+                        <td>{{ report.id }}</td>
+                        <td>{{ report.recipe.title }}</td>
+                        <td>{{ report.reporter.username }}</td>
+                        <td>{{ report.reason }}</td>
+                        <td>{{ report.status }}</td>
+                        <td>{{ report.created_at|date:"M d, Y" }}</td>
+                        <td>
+                            <form method="post"
+                                  action="{% url 'update_report_status' report.id %}">
+                                {% csrf_token %}
+                                <select name="status" class="form-select form-select-sm d-inline w-auto">
+                                    <option value="open"     {% if report.status == "open" %}selected{% endif %}>Open</option>
+                                    <option value="resolved" {% if report.status == "resolved" %}selected{% endif %}>Resolved</option>
+                                    <option value="dismissed" {% if report.status == "dismissed" %}selected{% endif %}>Dismissed</option>
+                                </select>
+                                <button class="btn btn-primary btn-sm mt-1">Update</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    {% else %}
+        <div class="alert alert-info">There are no reports.</div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,130 @@
+/*
+ * GLOBAL STYLES (shared across the site)
+ * These should be basic / layout-neutral styles.
+ */
+
+ /* GLOBAL COLOR SYSTEM */
+:root {
+      --brand-charcoal: #2D3436;
+      --brand-cream: #FFFBF5;
+      --brand-sage: #6BC4A6;
+      --brand-carrot: #FF6B4A;
+      --brand-sunshine: #FFD93D;
+      --brand-lavender: #A29BFE;
+      --brand-border: #E8E4DF;
+      --brand-light: #FFF8F0;
+      --brand-accent: #55EFC4;
+      --brand-pink: #FF9FF3;
+      --brand-blue: #54A0FF;
+      }
+
+/* GLOBAL BACKGROUND */
+body {
+  background: linear-gradient(135deg, #FFFBF5 0%, #FFF8F0 30%, #F0F9F5 60%, #E8F5F0 100%);
+  color: var(--brand-charcoal);
+  font-family: "Outfit", "Plus Jakarta Sans", "Inter", sans-serif;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: cover;
+}      
+
+
+/* Alerts */
+.alert {
+  border-radius: 0px;
+}
+
+
+/*
+ * Cover page
+ */
+
+.content {
+  padding-top: 10px;
+}
+
+.h-100 {
+  min-height: 100vh;
+  height: 100vh;
+}
+
+.vcenter-item {
+  display: flex;
+  align-items: center;
+}
+
+/* Cover headings */
+h1.cover-heading {
+  font-size: 4rem;
+}
+
+p.cover-text {
+  font-size: 1.7rem;
+}
+
+.cover-card {
+  background-color: rgba(245, 245, 245, 0.6);
+  max-width: 30rem;
+  padding: 30px 50px;
+  border-radius: 15%;
+}
+
+/* Forms */
+.nolabel label {
+  display: none;
+}
+
+ul.errorlist {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+/*
+ * Typefaces
+ */
+.low-key {
+  color: #777777;
+  font-weight: 300;
+}
+
+.list-title {
+  margin-top: 10px;
+  margin-bottom: 20px;
+}
+
+/*
+ * Profile
+ */
+.profile-image {
+  width: 120px;
+  float: left;
+}
+
+.profile-text {
+  overflow:hidden;
+  padding-left:20px
+}
+
+h3.profile-title {
+  margin-bottom: 0px;
+}
+
+.profile-username {
+  color: #777777;
+  font-weight: 300;
+  font-style: italic;
+}
+
+
+/*
+ * Hyperlinks
+ */
+.content a {
+  text-decoration: none;
+  color: #0d6efd;
+}
+.content a:hover {
+  text-decoration: underline;
+  color: #0d6efd;
+}

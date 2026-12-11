@@ -1,0 +1,138 @@
+{% extends 'base_content.html' %}
+{% load widget_tweaks %}
+{% block content %}
+
+<style>
+
+.bubble-field-wrapper {
+  margin-bottom: 1.5rem;
+}
+
+.bubble-field-label {
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  display: block;
+  color: var(--brand-charcoal);
+}
+
+.bubble-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.bubble-option {
+  position: relative;
+}
+
+.bubble-option input[type="checkbox"],
+.bubble-option input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bubble-option label {
+  padding: 0.65rem 1.25rem;
+  border-radius: 28px;
+  border: 2px solid rgba(107, 196, 166, 0.25);
+  background: linear-gradient(135deg, #FFFFFF 0%, #FAFFFE 100%);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--brand-charcoal);
+  transition: all 0.3s;
+  cursor: pointer;
+  display: inline-block;
+  margin: 0;
+}
+
+.bubble-option input:checked + label {
+  background: linear-gradient(135deg, var(--brand-sage) 0%, var(--brand-accent) 100%);
+  border-color: var(--brand-sage);
+  color: #FFFFFF;
+}
+
+.bubble-option label:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 16px rgba(107, 196, 166, 0.3);
+}
+</style>
+
+<div class="recipify-form-card">
+
+  <h1 class="recipify-title">Edit Recipe</h1>
+
+  <form action="{% url 'recipe_edit' recipe.id %}" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    {% for field in form %}
+      {% if field.name == 'difficulty' %}
+        <div class="bubble-field-wrapper">
+          <label class="bubble-field-label">{{ field.label }}</label>
+          <div class="bubble-options">
+            {% for choice_value, choice_label in field.field.choices %}
+              <div class="bubble-option">
+                <input type="radio" name="{{ field.name }}" value="{{ choice_value }}" id="id_{{ field.name }}_{{ forloop.counter0 }}"
+                  {% if field.value == choice_value %}checked{% endif %}>
+                <label for="id_{{ field.name }}_{{ forloop.counter0 }}">{{ choice_label }}</label>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      {% elif field.name == 'tags' %}
+        <div class="bubble-field-wrapper">
+          <label class="bubble-field-label">{{ field.label }}</label>
+          <div class="bubble-options">
+            {% for choice_value, choice_label in field.field.choices %}
+              <div class="bubble-option">
+                <input type="checkbox" name="{{ field.name }}" value="{{ choice_value }}" id="id_{{ field.name }}_{{ forloop.counter0 }}"
+                  {% if choice_value in field.value %}checked{% endif %}>
+                <label for="id_{{ field.name }}_{{ forloop.counter0 }}">{{ choice_label }}</label>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      {% elif field.name == 'cook_time' %}
+        <div class="mb-3">
+          <label class="form-label">Cook Time</label>
+          <div class="d-flex gap-2">
+            <div class="flex-grow-1">
+              {{ form.cook_time|add_class:"form-control" }}
+            </div>
+            <div style="width: 140px;">
+              {{ form.cook_time_unit|add_class:"form-control" }}
+            </div>
+          </div>
+          {% if form.cook_time.errors %}
+            <div class="invalid-feedback d-block">
+              {{ form.cook_time.errors }}
+            </div>
+          {% endif %}
+        </div>
+      {% elif field.name == 'cook_time_unit' %}
+      {% else %}
+        <div class="mb-3">
+          {{ field.label_tag }}
+          {% if field.errors %}
+            {{ field|add_class:"form-control is-invalid" }}
+          {% else %}
+            {{ field|add_class:"form-control" }}
+          {% endif %}
+          {% if field.errors %}
+            <div class="invalid-feedback">
+              {{ field.errors }}
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
+    {% endfor %}
+
+    <div class="d-flex gap-2 mt-3">
+      <button type="submit" class="recipify-btn flex-grow-1">Save Changes</button>
+      <a href="{% url 'dashboard' %}" class="recipify-btn-outline text-decoration-none text-center flex-grow-1">Cancel</a>
+    </div>
+  </form>
+
+</div>
+
+{% endblock %}

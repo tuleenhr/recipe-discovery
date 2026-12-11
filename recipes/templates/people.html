@@ -1,0 +1,176 @@
+{% extends 'base_content.html' %}
+{% block content %}
+
+<style>
+/* ===================== PEOPLE CARD STYLING ===================== */
+
+
+.people-container {
+  background: transparent;
+  max-width: 1100px;
+  margin: 2rem auto;
+}
+
+.user-card {
+  background: white;
+  border: 2px solid var(--brand-border);
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 6px 20px rgba(107, 196, 166, 0.12);
+  transition: 0.2s;
+  height: 100%;
+}
+
+.user-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 28px rgba(107, 196, 166, 0.18);
+}
+
+/* Username */
+.user-name {
+  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--brand-charcoal);
+}
+
+/* Bio */
+.user-bio {
+  color: #6b6b6f;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+  margin-bottom: 1rem;
+  line-height: 1.4;
+}
+
+/* Buttons */
+.people-btn {
+  border-radius: 12px;
+  padding: 0.45rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: none;
+  box-shadow: 0 3px 10px rgba(107, 196, 166, 0.2);
+}
+
+.people-btn-follow {
+  background: var(--brand-sage);
+  color: white;
+}
+
+.people-btn-follow:hover {
+  background: #5ab896;
+}
+
+.people-btn-request {
+  background: var(--brand-carrot);
+  color: white;
+}
+
+.people-btn-request:hover {
+  background: #ff5a32;
+}
+
+.people-btn-outline {
+  border: 2px solid var(--brand-sage);
+  background: white;
+  color: var(--brand-sage);
+}
+
+.people-btn-outline:hover {
+  background: var(--brand-light);
+}
+
+.people-btn-special {
+  background: var(--brand-carrot);
+  color: white;
+}
+
+.people-btn-special-outline {
+  border: 2px solid var(--brand-carrot);
+  background: white;
+  color: var(--brand-carrot);
+}
+
+</style>
+
+<div class="people-container">
+  <h1 class="mb-4" style="font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 2.25rem;">✨ {{ title }} ✨</h1>
+
+  <div class="row g-4">
+    {% for user in users %}
+      <div class="col-md-4">
+        <div class="user-card">
+
+          <!-- Username -->
+          <h3 class="user-name">
+            {% if user.is_public or user == request.user or user.id in following_ids %}
+              <a href="{% url 'user_profile' user.id %}" style="text-decoration:none; color:inherit;">
+                {{ user.username }}
+              </a>
+            {% else %}
+              {{ user.username }} <small class="text-muted">(Private)</small>
+            {% endif %}
+          </h3>
+
+          <!-- Bio -->
+          {% if user.bio %}
+            <p class="user-bio">{{ user.bio|truncatewords:20 }}</p>
+          {% endif %}
+
+          <!-- Buttons -->
+          <div class="d-flex flex-wrap gap-2">
+
+            {# FOLLOW LOGIC #}
+            {% if user.id in following_ids %}
+              <form action="{% url 'unfollow_user' user.id %}" method="post">
+                {% csrf_token %}
+                <button class="people-btn people-btn-outline">Following</button>
+              </form>
+
+            {% elif user.id in pending_request_ids %}
+              <form action="{% url 'cancel_follow_request' user.id %}" method="post">
+                {% csrf_token %}
+                <button class="people-btn people-btn-outline">Requested</button>
+              </form>
+
+            {% else %}
+              {% if user.is_public %}
+                <form action="{% url 'follow_user' user.id %}" method="post">
+                  {% csrf_token %}
+                  <button class="people-btn people-btn-follow">Follow</button>
+                </form>
+              {% else %}
+                <form action="{% url 'send_follow_request' user.id %}" method="post">
+                  {% csrf_token %}
+                  <button class="people-btn people-btn-request">Request Follow</button>
+                </form>
+              {% endif %}
+            {% endif %}
+
+            {# SPECIAL FRIEND #}
+            {% if user.id in following_ids %}
+              {% if user.id in special_friend_ids %}
+                <form action="{% url 'remove_special_friend' user.id %}" method="post">
+                  {% csrf_token %}
+                  <button class="people-btn people-btn-special-outline">Special Friend</button>
+                </form>
+              {% else %}
+                <form action="{% url 'add_special_friend' user.id %}" method="post">
+                  {% csrf_token %}
+                  <button class="people-btn people-btn-special">Add Special Friend</button>
+                </form>
+              {% endif %}
+            {% endif %}
+
+          </div>
+
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-muted mt-4">ooh it's getting a little lonely here...</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,96 @@
+{% extends "base_content.html" %}
+{% block content %}
+
+<style>
+/* --- Shared container style (same as login-wrapper) --- */
+.comment-wrapper {
+  max-width: 600px;
+  margin: 2rem auto;
+  background: white;
+  border: 2px solid var(--brand-border);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 8px 24px rgba(107,196,166,0.15);
+}
+
+.comment-title {
+  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 1.2rem;
+}
+
+.recipify-btn {
+  border: none;
+  padding: 0.6rem 1.4rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: white;
+  background-color: var(--brand-sage);
+  box-shadow: 0 4px 12px rgba(107,196,166,0.3);
+  transition: 0.2s;
+}
+
+.recipify-btn:hover {
+  background-color: #5ab896;
+  transform: translateY(-2px);
+}
+
+/* --- Each comment display box --- */
+.single-comment {
+  padding: 1rem;
+  border-radius: 12px;
+  background-color: #f8fdfb;
+  border: 1px solid var(--brand-border);
+  margin-bottom: 1rem;
+}
+.single-comment strong {
+  font-size: 1.1rem;
+}
+</style>
+
+
+
+
+<!-- ────────────────────────────────────────────── -->
+<!-- Add Comment Form -->
+<!-- ────────────────────────────────────────────── -->
+<div class="recipify-form-card">
+
+  <h1 class="recipify-title">Add Comment</h1>
+
+  <form method="post">
+      {% csrf_token %}
+      {% include 'partials/bootstrap_form.html' with form=form %}
+      <button type="submit" class="recipify-btn w-100 mt-3">Submit Comment</button>
+  </form>
+
+</div>
+
+
+
+
+<!-- ────────────────────────────────────────────── -->
+<!-- Previous Comments -->
+<!-- ────────────────────────────────────────────── -->
+<div class="recipify-form-card">
+
+  <h1 class="recipify-title">Previous Comments</h1>
+
+  {% if comments %}
+      {% for comment in comments %}
+          <div class="single-comment">
+              <strong>{{ comment.name }}</strong>
+              <br>
+              <small class="text-muted">{{ comment.date_added }}</small>
+              <p class="mt-2">{{ comment.body }}</p>
+          </div>
+      {% endfor %}
+  {% else %}
+      <p>No comments yet.</p>
+  {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'base_content.html' %}
+{% block content %}
+
+<div class="recipify-form-card">
+
+  <h1 class="recipify-title">Edit Profile</h1>
+
+  <form action="{% url 'profile' %}" method="post">
+    {% csrf_token %}
+
+    {% include 'partials/bootstrap_form.html' with form=form exclude_fields="is_public" %}
+
+    <!-- Public / Private toggle -->
+    <div class="form-check mb-3">
+      {{ form.is_public }}
+      <label class="form-check-label" for="{{ form.is_public.id_for_label }}">
+        Public Profile
+      </label>
+    </div>
+
+    <button type="submit" class="recipify-btn w-100 mt-3">Update Profile</button>
+  </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'base_content.html' %}
+{% block content %}
+
+
+<div class="recipify-form-card">
+
+  <h1 class="recipify-title">Log in</h1>
+
+  <form action="{% url 'log_in' %}" method="post">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}">
+
+    {% include 'partials/bootstrap_form.html' with form=form %}
+
+    <input type="submit" value="Log in" class="recipify-btn w-100 mt-3">
+  </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,26 @@
+<h1>Recipe List</h1>
+
+<form method="GET">
+    <h3>Filter by tags:</h3>
+    {{ form.as_p }}
+
+    <button type="submit">Apply Filters</button>
+</form>
+
+<hr>
+
+<h2>Results:</h2>
+{% for recipe in recipes %}
+    <div>
+        <strong>{{ recipe.title }}</strong><br>
+        Tags:
+        {% for tag in recipe.tags.all %}
+            <a href="/recipes/tags/{{ tag.name }}/">{{ tag.name }}</a>
+        {% empty %}
+            No tags
+        {% endfor %}
+    </div>
+    <br>
+{% empty %}
+    <p>No recipes found.</p>
+{% endfor %}

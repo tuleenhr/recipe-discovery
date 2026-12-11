@@ -1,0 +1,24 @@
+{% if request.user.is_authenticated %}
+  <form method="post" action="{% url 'toggle_favorite' recipe.id %}" class="favorite-form-card">
+    {% csrf_token %}
+    {% if next_url %}
+      <input type="hidden" name="next" value="{{ next_url }}#recipe-{{ recipe.id }}">
+    {% else %}
+      {% if request.GET %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}#recipe-{{ recipe.id }}">
+      {% else %}
+        <input type="hidden" name="next" value="{{ request.path }}#recipe-{{ recipe.id }}">
+      {% endif %}
+    {% endif %}
+    <input type="hidden" name="recipe_id" value="{{ recipe.id }}">
+    {% if favorited_recipe_ids and recipe.id in favorited_recipe_ids %}
+      <button type="submit" class="favorite-btn favorited" title="Unfavorite">
+        <i class="bi bi-heart-fill"></i>
+      </button>
+    {% else %}
+      <button type="submit" class="favorite-btn" title="Favorite">
+        <i class="bi bi-heart"></i>
+      </button>
+    {% endif %}
+  </form>
+{% endif %}

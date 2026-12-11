@@ -1,0 +1,21 @@
+{% extends 'base_content.html' %}
+{% block content %}
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-12">
+      <h1>Delete Recipe</h1>
+      
+      <div class="alert alert-danger mt-3">
+        <h5>Are you sure you want to delete "{{ recipe.title }}"?</h5>
+        <p>This action cannot be undone.</p>
+      </div>
+      
+      <form action="{% url 'recipe_delete' recipe.id %}" method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, Delete Recipe</button>
+        <a href="{% url 'recipe_detail' recipe.id %}" class="btn btn-secondary">Cancel</a>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% comment %}
+  Recipe card partial template
+  
+  Parameters:
+  - recipe: Recipe object
+  - favorited_recipe_ids: Set of favorited recipe IDs
+  - next_url: URL to redirect to after favoriting (optional, defaults to home)
+  - card_class: Additional CSS classes for the card (optional, e.g., "recipe-card-carousel recipe-card-featured")
+{% endcomment %}
+
+<div class="recipe-card-wrapper" id="recipe-{{ recipe.id }}">
+  <a href="{% url 'recipe_detail' recipe.id %}" class="recipe-card {% if card_class %}{{ card_class }}{% endif %}">
+    <div class="recipe-card-image-wrapper">
+      {% if recipe.image %}
+        <img src="{{ recipe.image.url }}" alt="{{ recipe.title }}" class="recipe-card-image">
+      {% else %}
+        <div class="recipe-card-image-placeholder">
+          <i class="bi bi-image"></i>
+        </div>
+      {% endif %}
+      <div class="recipe-image-badges">
+        <div>
+          {% for tag in recipe.tags.all|slice:":2" %}
+            <span class="recipe-image-badge {% if forloop.first %}recipe-image-badge-primary{% endif %}">{{ tag.name|lower }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="recipe-card-body">
+      <h3 class="recipe-title">{{ recipe.title }}</h3>
+      <div class="recipe-meta">
+        <div class="recipe-metadata">
+          {% if recipe.cook_time %}
+            <span class="recipe-meta-item">
+              <i class="bi bi-clock"></i>
+              {{ recipe.get_cook_time_display }}
+            </span>
+          {% endif %}
+          {% if recipe.difficulty %}
+            <span class="recipe-difficulty {{ recipe.difficulty }}">
+              {{ recipe.difficulty|capfirst }}
+            </span>
+          {% endif %}
+        </div>
+        <div class="recipe-meta-top">
+          <div class="recipe-author">
+            <img src="{{ recipe.author.gravatar }}" alt="{{ recipe.author.username }}" class="author-avatar">
+            <span>{{ recipe.author.username }}</span>
+          </div>
+          <span class="recipe-date">{{ recipe.created_at|date:"M d, Y" }}</span>
+        </div>
+      </div>
+    </div>
+  </a>
+  {% if next_url %}
+    {% include 'partials/favorite_button.html' with recipe=recipe favorited_recipe_ids=favorited_recipe_ids next_url=next_url %}
+  {% else %}
+    {% include 'partials/favorite_button.html' with recipe=recipe favorited_recipe_ids=favorited_recipe_ids %}
+  {% endif %}
+</div>

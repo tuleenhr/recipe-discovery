@@ -1,0 +1,53 @@
+<header class="recipify-header">
+  <div class="container d-flex align-items-center justify-content-between py-3">
+
+    <!-- Logo -->
+    <a href="{% url 'home' %}" class="brand-logo">
+      RECIPIFY
+    </a>
+
+    <!-- Desktop navigation -->
+    <nav class="d-none d-md-flex gap-3 align-items-center">
+      <a href="{% url 'recipe_list' %}" class="nav-link-recipify">Browse</a>
+
+      {% if user.is_authenticated %}
+        <a href="{% url 'dashboard' %}" class="nav-link-recipify">My Kitchen</a>
+      {% endif %}
+    </nav>
+
+    <!-- Right Side: Profile / Auth / Add Recipe -->
+    <div class="d-flex align-items-center gap-3">
+
+      {% if user.is_authenticated %}
+        <a href="{% url 'user_profile' user.id %}" class="nav-auth-link d-only-desktop">
+          Profile
+        </a>
+
+        {% if show_password_link %}
+          <a href="{% url 'password' %}" class="nav-auth-link d-only-desktop">
+            Change password
+          </a>
+        {% endif %}
+
+        <a href="{% url 'log_out' %}" class="nav-auth-link d-only-desktop">
+          Log out
+        </a>
+
+      {% else %}
+        <a href="{% url 'log_in' %}" class="nav-auth-link d-only-desktop">
+          Log in
+        </a>
+        <a href="{% url 'sign_up' %}" class="nav-auth-link d-only-desktop">
+          Sign up
+        </a>
+      {% endif %}
+
+      <!-- Add Recipe CTA -->
+      <a href="{% url 'recipe_create' %}" class="nav-cta">
+        <i class="bi bi-plus-circle me-1"></i> Add Recipe
+      </a>
+
+    </div>
+
+  </div>
+</header>

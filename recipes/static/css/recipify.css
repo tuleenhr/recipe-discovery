@@ -1,0 +1,82 @@
+
+/* Styles which are consistently used throughout templates but are not global to all */
+/* Recipify Button */
+
+
+ /* GLOBAL COLOR SYSTEM */
+:root {
+      --brand-charcoal: #2D3436;
+      --brand-cream: #FFFBF5;
+      --brand-sage: #6BC4A6;
+      --brand-carrot: #FF6B4A;
+      --brand-sunshine: #FFD93D;
+      --brand-lavender: #A29BFE;
+      --brand-border: #E8E4DF;
+      --brand-light: #FFF8F0;
+      --brand-accent: #55EFC4;
+      --brand-pink: #FF9FF3;
+      --brand-blue: #54A0FF;
+      }
+
+/* GLOBAL BACKGROUND */
+body {
+  background: #FFFFFF;
+  color: var(--brand-charcoal);
+  font-family: "Outfit", "Plus Jakarta Sans", "Inter", sans-serif;
+} 
+
+.recipify-btn {
+  border: none;
+  padding: 0.6rem 1.4rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: white;
+  background-color: var(--brand-sage);
+  box-shadow: 0 4px 12px rgba(107,196,166,0.3);
+  transition: 0.2s;
+  text-decoration: none;
+
+}
+
+.recipify-btn:hover {
+  background-color: #5ab896;
+  transform: translateY(-2px);
+}
+
+.recipify-title {
+  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 1.2rem;
+}
+
+.recipify-btn-outline {
+  border: 2px solid var(--brand-sage);
+  background: white;
+  border-radius: 12px;
+  font-weight: 600;
+  padding: 0.55rem 1.2rem;
+  color: var(--brand-sage);
+  transition: 0.2s;
+  text-decoration: none;
+
+}
+
+.recipify-btn-outline:hover {
+  background-color: var(--brand-light);
+  transform: translateY(-2px);
+  border: 2px solid transparent;
+}
+
+.recipify-form-card {
+  max-width: 600px;
+  margin: 2rem auto;
+  background: white;
+  border: 2px solid var(--brand-border);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 8px 24px rgba(107,196,166,0.15);
+}
+
+/* Recipe card styles have been moved to recipes/static/css/recipe_cards.css */

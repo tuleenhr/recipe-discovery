@@ -1,0 +1,650 @@
+{% extends 'base_content.html' %}
+{% block content %}
+
+
+<style>
+/* ===================== RECIPIFY PROFILE STYLES ===================== */
+
+/* Uses global :root colors, fonts, buttons from base.html */
+
+.profile-container {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 1rem;
+  color: var(--brand-charcoal);
+  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+}
+
+/* Profile Card */
+.profile-card {
+  background: white;
+  border: 2px solid var(--brand-border);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 8px 24px rgba(107, 196, 166, 0.15);
+  margin-bottom: 2rem;
+}
+
+.profile-username {
+  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-size: 2.2rem;
+  font-weight: 800;
+}
+
+.profile-email {
+  color: #7b7e82;
+  margin-bottom: 1.5rem;
+}
+
+.profile-bio {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+/* Stats Row */
+.stats-row {
+  display: flex;
+  gap: 3rem;
+  margin-top: 1.5rem;
+}
+
+.stats-row strong {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--brand-sage);
+}
+
+/* Follow Requests */
+.request-card {
+  border: 1px solid var(--brand-border);
+  border-radius: 16px;
+  background: white;
+}
+
+/* Section Title */
+.section-title {
+  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-size: 2.25rem;
+  font-weight: 800;
+  margin-top: 2rem;
+  background: linear-gradient(135deg, var(--brand-charcoal) 0%, #1a1d1e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.03em;
+}
+
+/* Links Matching Theme */
+.btn-link {
+  color: var(--brand-sage);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.btn-link:hover {
+  text-decoration: underline;
+}
+
+/* Neutral Button (for disabled states) */
+.btn-secondary {
+  background: var(--brand-border);
+  border: none;
+  border-radius: 12px;
+  padding: 0.55rem 1.2rem;
+}
+
+/* ========== RECIPE CARD GRID (same as Home page) ========== */
+/* Recipe Grid */
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  align-items: stretch;
+  row-gap: 1.5rem;
+  column-gap: 1.5rem;
+}
+
+.recipe-card-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  height: 100%;
+}
+
+.recipe-grid .recipe-card-wrapper,
+.recipe-carousel .recipe-card-wrapper {
+  height: 100%;
+  min-height: 420px;
+}
+
+/* Recipe Card Base Styles */
+.recipe-card {
+  background: linear-gradient(135deg, #FFFFFF 0%, #FAFFFE 100%);
+  border-radius: 24px;
+  border: 2px solid rgba(107, 196, 166, 0.2);
+  overflow: hidden;
+  box-shadow:
+    0 8px 32px rgba(107, 196, 166, 0.12),
+    0 4px 16px rgba(0, 0, 0, 0.04);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+  z-index: 1;
+  min-height: 420px;
+}
+
+.recipe-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow:
+    0 20px 48px rgba(107, 196, 166, 0.25),
+    0 8px 24px rgba(0, 0, 0, 0.1);
+  border-color: var(--brand-sage);
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Recipe Image */
+.recipe-card-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  overflow: hidden;
+  border-radius: 24px 24px 0 0;
+}
+
+.recipe-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.recipe-card:hover .recipe-card-image {
+  transform: scale(1.05);
+}
+
+.recipe-card-image-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(107, 196, 166, 0.12) 0%, rgba(85, 239, 196, 0.08) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(107, 196, 166, 0.3);
+  font-size: 3rem;
+}
+
+/* Image Badges */
+.recipe-image-badges {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.recipe-image-badge {
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(10px);
+  padding: 0.35rem 0.85rem;
+  border-radius: 50px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--brand-charcoal);
+  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+
+.recipe-image-badge-primary {
+  background: linear-gradient(135deg, var(--brand-sage) 0%, var(--brand-accent) 100%);
+  color: #FFFFFF;
+  box-shadow: 0 2px 12px rgba(107, 196, 166, 0.35);
+}
+
+/* Recipe Card Body */
+.recipe-card-body {
+  padding: 0.875rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 140px;
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+}
+
+/* Recipe Title */
+.recipe-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+  color: var(--brand-charcoal);
+  line-height: 1.25;
+  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.5rem;
+  letter-spacing: -0.01em;
+}
+
+/* Recipe Meta Information */
+.recipe-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  color: #6b7280;
+  padding-top: 0.5rem;
+  margin-top: auto;
+  border-top: 1px solid rgba(107, 196, 166, 0.12);
+  min-height: 3rem;
+}
+
+.recipe-meta-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 1.5rem;
+}
+
+.recipe-metadata {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+  min-height: 1.75rem;
+  width: 100%;
+}
+
+.recipe-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--brand-charcoal);
+  font-weight: 600;
+  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+}
+
+.recipe-meta-item i {
+  font-size: 0.9rem;
+  color: var(--brand-sage);
+}
+
+.recipe-difficulty {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+}
+
+.recipe-difficulty.easy {
+  background: rgba(107, 196, 166, 0.15);
+  color: #2d7a5f;
+}
+
+.recipe-difficulty.medium {
+  background: rgba(255, 217, 61, 0.15);
+  color: #b8860b;
+}
+
+.recipe-difficulty.hard {
+  background: rgba(255, 107, 74, 0.15);
+  color: #c53d1f;
+}
+
+.recipe-date {
+  font-size: 0.8rem;
+  color: #9ca3af;
+  white-space: nowrap;
+}
+
+.recipe-author {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.author-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+
+/* Favorite Button */
+.favorite-form-card {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 60px;
+  height: 60px;
+  z-index: 50;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding-top: 0.875rem;
+  padding-right: 0.875rem;
+  pointer-events: auto;
+  isolation: isolate;
+}
+
+.favorite-form-card form {
+  pointer-events: auto;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  z-index: 51;
+}
+
+.favorite-btn {
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(107, 196, 166, 0.25);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  cursor: pointer;
+  color: #9ca3af;
+  font-size: 0.85rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  line-height: 1;
+  pointer-events: auto;
+  position: relative;
+  z-index: 52;
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.favorite-btn:hover {
+  color: #ef4444;
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
+  border-color: #ef4444;
+}
+
+.favorite-btn.favorited {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+  border-color: #ef4444;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.2);
+}
+
+.favorite-btn.favorited:hover {
+  color: #dc2626;
+  background: rgba(239, 68, 68, 0.15);
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.recipe-card-wrapper .favorite-form-card {
+  pointer-events: auto;
+  z-index: 100;
+}
+
+.recipe-card-wrapper .favorite-form-card form {
+  pointer-events: auto;
+  z-index: 101;
+}
+
+.recipe-card-wrapper .favorite-form-card button {
+  pointer-events: auto;
+  z-index: 102;
+}
+
+@media (max-width: 768px) {
+  .recipe-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+
+  .recipe-card-image-wrapper {
+    height: 180px;
+  }
+
+  .recipe-card-body {
+    min-height: 120px;
+  }
+
+  .recipe-title {
+    font-size: 1rem;
+    min-height: 2.25rem;
+  }
+
+  .recipe-meta {
+    min-height: 2.5rem;
+  }
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 3.5rem 1.5rem;
+  margin: 2rem 0;
+}
+
+.empty-state-icon {
+  font-size: 4rem;
+  color: rgba(107, 196, 166, 0.3);
+  margin-bottom: 1rem;
+}
+
+.empty-state-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--brand-charcoal);
+  margin-bottom: 0.75rem;
+  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+}
+
+.empty-state-message {
+  font-size: 1rem;
+  color: #6b7280;
+  margin-bottom: 1.5rem;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.5;
+  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+}
+
+.empty-state-cta {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, var(--brand-sage) 0%, var(--brand-accent) 100%);
+  color: #FFFFFF;
+  text-decoration: none;
+  border-radius: 24px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+}
+
+.empty-state-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(107, 196, 166, 0.4);
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+</style>
+
+<div class="profile-container">
+
+  <!-- Profile Header -->
+  <div class="profile-card">
+    <div class="d-flex justify-content-between align-items-center">
+      <h1 class="profile-username">{{ user_obj.username }}</h1>
+
+      {% if is_owner %}
+        <a href="{% url 'profile' %}" class="recipify-btn-outline">Edit Profile</a>
+      {% endif %}
+    </div>
+
+    <p class="profile-email">{{ user_obj.email }}</p>
+
+    {% if user_obj.bio %}
+      <p class="profile-bio">{{ user_obj.bio }}</p>
+    {% else %}
+      <p class="profile-bio"><em>No bio yet.</em></p>
+    {% endif %}
+
+    {% if is_owner %}
+    <form action="{% url 'toggle_privacy' %}" method="post" class="mt-2">
+      {% csrf_token %}
+      {% if user_obj.is_public %}
+        <button class="recipify-btn" style="background-color: var(--brand-carrot)">Make Private</button>
+      {% else %}
+        <button class="recipify-btn">Make Public</button>
+      {% endif %}
+    </form>
+    {% endif %}
+  </div>
+
+  <!-- Follow / Special Friend -->
+  {% if not is_owner %}
+    <div class="profile-card">
+      <div class="d-flex gap-2 mb-2">
+        {% if is_following %}
+          <form action="{% url 'unfollow_user' user_obj.id %}" method="post">
+            {% csrf_token %}
+            <button class="recipify-btn-outline" style="border-color: var(--brand-carrot); color: var(--brand-carrot);">
+              Unfollow
+            </button>
+          </form>
+        {% else %}
+          {% if user_obj.is_public %}
+            <form action="{% url 'follow_user' user_obj.id %}" method="post">
+              {% csrf_token %}
+              <button class="recipify-btn">Follow</button>
+            </form>
+          {% else %}
+            <button class="btn-secondary" disabled>Private Profile</button>
+          {% endif %}
+        {% endif %}
+
+        {% if is_following %}
+          {% if is_special_friend %}
+            <form action="{% url 'remove_special_friend' user_obj.id %}" method="post">
+              {% csrf_token %}
+              <button class="recipify-btn-outline" style="border-color: var(--brand-carrot); color: var(--brand-carrot);">Remove Special Friend</button>
+            </form>
+          {% else %}
+            <form action="{% url 'add_special_friend' user_obj.id %}" method="post">
+              {% csrf_token %}
+              <button class="recipify-btn">Add Special Friend</button>
+            </form>
+          {% endif %}
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+
+  <!-- Stats -->
+  <div class="profile-card">
+    <div class="stats-row">
+      <div>
+        <strong>{{ followers_count }}</strong><br>
+        <a href="{% url 'followers_list' user_obj.id %}" class="btn-link">Followers</a>
+      </div>
+
+      <div>
+        <strong>{{ following_count }}</strong><br>
+        <a href="{% url 'following_list' user_obj.id %}" class="btn-link">Following</a>
+      </div>
+
+      <div>
+        <strong>{{ user_obj.recipes.count }}</strong><br>
+        Recipes
+      </div>
+    </div>
+  </div>
+
+  <!-- Follow Requests -->
+  {% if is_owner and follow_requests %}
+    <h3 class="section-title">Follow Requests</h3>
+
+    <ul class="list-group mb-4 request-card">
+      {% for req in follow_requests %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <span>{{ req.sender.username }}</span>
+
+          <span class="d-flex gap-2">
+            <form action="{% url 'approve_request' req.id %}" method="post">
+              {% csrf_token %}
+              <button class="recipify-btn">Approve</button>
+            </form>
+
+            <form action="{% url 'decline_request' req.id %}" method="post">
+              {% csrf_token %}
+              <button class="recipify-btn-outline" style="border-color: var(--brand-carrot); color: var(--brand-carrot);">
+                Decline
+              </button>
+            </form>
+          </span>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  <a href="{% url 'people' %}" class="btn-secondary">Add to the Chef’s Table</a>
+
+<h3 class="section-title mt-4">{{ is_owner|yesno:"Your,Their" }} Recipes</h3>
+
+{% if recipes %}
+  <div class="recipe-grid mt-3">
+    {% for recipe in recipes %}
+      {% url 'user_profile' user_obj.id as profile_url %}
+      {% include 'partials/recipe_card.html' with recipe=recipe favorited_recipe_ids=favorited_recipe_ids next_url=profile_url %}
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty-state">
+    <div class="empty-state-icon">
+      <i class="bi bi-journal-plus"></i>
+    </div>
+    <h3 class="empty-state-title">No Recipes Yet</h3>
+    <p class="empty-state-message">
+      {% if is_owner %}
+        Start sharing your culinary creations! Create your first recipe to get started.
+      {% else %}
+        This user hasn't created any recipes yet.
+      {% endif %}
+    </p>
+    {% if is_owner %}
+      <a href="{% url 'recipe_create' %}" class="empty-state-cta">
+        Create Your First Recipe
+      </a>
+    {% endif %}
+  </div>
+{% endif %}
+
+{%endblock%}
