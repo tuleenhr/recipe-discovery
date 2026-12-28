@@ -13,9 +13,6 @@ The members of the team are:
 ## Project structure
 The project is called `recipify`.  It currently consists of a single app `recipes`.
 
-## Deployed version of the application
-The deployed version of the application can be found at https://nabinabi8.pythonanywhere.com.
-
 ## Installation instructions
 To install the software and use it in your local development environment, you must first set up and activate a local development environment.  The project source code has been developed using Python 3.12, so you are recommended to use the same version.  From the root of the project:
 
@@ -49,9 +46,5 @@ Run all tests with:
 $ python3 manage.py test
 ```
 
-*The above instructions should work in your version of the application.  If there are deviations, declare those here in bold.  Otherwise, remove this line.*
-
 ## Sources
 The packages used by this application are specified in `requirements.txt`
-
-*Declare are other sources here, and remove this line*
